@@ -10,7 +10,7 @@ interface Request {
   uri: '/v2/feeds?target=&page=&size=';
   method: 'GET';
   query: {
-    target: string; // 검색 키워드 (2자 이상 제한)
+    target: string; // 검색 키워드
     page: string; // 페이지
     size: string; // 개수
   };
@@ -20,9 +20,13 @@ interface Request {
 interface Response {
   code: '2000';
   data: {
-    feeds: Feed[];
-    currentPageNumber: number; // 현재 페이지의 수
-    hasNextPage: boolean; // 다음 존재하는지
+    feed: {
+      contents: Feed[];
+      currentPageNumber: number; // 현재 페이지
+      pageSize: number; // 페이지 크기
+      numberOfElements: number; // 실제 데이터의 수
+      hasNextPage: boolean; // 다음 존재하는지
+    };
   };
 }
 
@@ -56,7 +60,7 @@ interface Request {
   uri: '/v2/users?target=&page=&size=';
   method: 'GET';
   query: {
-    target: string; // 검색 키워드
+    target: string; // 검색 키워드 (2자 제한)
     page: string; // 페이지
     size;
     string; // 개수
@@ -67,9 +71,13 @@ interface Request {
 interface Response {
   code: '2000';
   data: {
-    users: User[];
-    currentPageNumber: number; // 현재 페이지의 수
-    hasNextPage: boolean; // 다음 존재하는지
+    user: {
+      contents: User[];
+      currentPageNumber: number; // 현재 페이지
+      pageSize: number; // 페이지 크기
+      numberOfElements: number; // 실제 데이터의 수
+      hasNextPage: boolean; // 다음 존재하는지
+    };
   };
 }
 
