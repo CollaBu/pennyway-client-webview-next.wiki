@@ -1,44 +1,53 @@
-|        기능             | 메서드  | URI                     | 비고 |
-|:-----------------------:| :----: | :---------------------- | :--: |
-|       사용자 검색        |  GET   | /users?q=               |  ❌  |
-|    좋아요 사용자 검색    |  GET   | /like?q=                 |  ❌  |
+|    기능     | 메서드 | URI                           | 비고 |
+| :---------: | :----: | :---------------------------- | :--: |
+|  피드 검색  |  GET   | /v2/feeds?target=&page=&size= |  ❌  |
+| 사용자 검색 |  GET   | /v2/users?target=&page=&size= |  ❌  |
 
-### 1️⃣ 사용자 검색
+### 1️⃣ 피드 검색
 
 ```typescript
 interface Request {
-  uri: "/users?q=";
-  method: "GET"
-  query:{
-    q: string;
-  }
+  uri: '/v2/feeds?target=&page=&size=';
+  method: 'GET';
+  query: {
+    target: string; // 검색 키워드
+    page: string; // 페이지
+    size: string; // 개수
+  };
   body: {};
 }
 
 interface Response {
-  code: "2000";
-  data:{
-    users: User[] // 0️⃣ User
-  }
+  code: '2000';
+  data: {
+    feeds: Feed[];
+    currentPageNumber: number; // 현재 페이지의 수
+    hasNextPage: boolean; // 다음 존재하는지
+  };
 }
 ```
 
-### 2️⃣ 좋아요 사용자 검색
+### 2️⃣ 사용자 검색
 
 ```typescript
 interface Request {
-  uri: "/like?q=";
-  method: "GET"
-  query:{
-    q: string;
-  }
+  uri: '/v2/users?target=&page=&size=';
+  method: 'GET';
+  query: {
+    target: string; // 검색 키워드
+    page: string; // 페이지
+    size;
+    string; // 개수
+  };
   body: {};
 }
 
 interface Response {
-  code: "2000";
-  data:{
-    users: User[] // 0️⃣ User
-  }
+  code: '2000';
+  data: {
+    users: User[];
+    currentPageNumber: number; // 현재 페이지의 수
+    hasNextPage: boolean; // 다음 존재하는지
+  };
 }
 ```
