@@ -25,6 +25,28 @@ interface Response {
     hasNextPage: boolean; // 다음 존재하는지
   };
 }
+
+interface Feed {
+  id: number;
+
+  user: {
+    id: number;
+    profileImage: string;
+    username: string;
+  };
+
+  content: string;
+  images: Image[];
+
+  likeCount: number;
+  commentCount: number;
+
+  isLiked: boolean;
+  isBookmarked: boolean;
+
+  createdAt: string;
+  updatedAt: string;
+}
 ```
 
 ### 2️⃣ 사용자 검색
@@ -49,5 +71,11 @@ interface Response {
     currentPageNumber: number; // 현재 페이지의 수
     hasNextPage: boolean; // 다음 존재하는지
   };
+}
+
+interface User {
+  id: number;
+  profileImage: string;
+  username: string;
 }
 ```
