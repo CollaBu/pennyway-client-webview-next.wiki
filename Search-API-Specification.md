@@ -10,7 +10,7 @@ interface Request {
   uri: '/v2/feeds?target=&page=&size=';
   method: 'GET';
   query: {
-    target: string; // 검색 키워드
+    target: string; // 검색 키워드 (2자 이상 제한)
     page: string; // 페이지
     size: string; // 개수
   };
