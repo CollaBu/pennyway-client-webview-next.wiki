@@ -62,8 +62,7 @@ interface Request {
   query: {
     target: string; // 검색 키워드 (2자 제한)
     page: string; // 페이지
-    size;
-    string; // 개수
+    size: string; // 개수
   };
   body: {};
 }
