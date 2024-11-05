@@ -1,14 +1,14 @@
 | 기능           | 메서드 | URI                             | 비고 |
 | :------------- | :----: | :------------------------------ | :--: |
-| 댓글 조회      |  GET   | /feeds/{feed_id}/comments       |  ❌  |
-| 댓글 작성      |  POST  | /feeds/{feed_id}/comments       |  ❌  |
-| 댓글 개수 조회 |  GET   | /feeds/{feed_id}/comments/count |  ❌  |
+| 댓글 조회      |  GET   | /v2/feeds/{feed_id}/comments       |  ❌  |
+| 댓글 작성      |  POST  | /v2/feeds/{feed_id}/comments       |  ❌  |
+| 댓글 개수 조회 |  GET   | /v2/feeds/{feed_id}/comments/count |  ❌  |
 
 ### 1️⃣ 댓글 조회
 
 ```typescript
 interface Request {
-  uri: "/feeds/{feed_id}/comments?page={}&count={}";
+  uri: "/v2/feeds/{feed_id}/comments?page={}&count={}";
   method: "GET";
   query: {
     page: string; // default = 1
@@ -33,7 +33,7 @@ interface Response {
 
 ```typescript
 interface Request {
-  uri: "/feeds/{feed_id}/comments";
+  uri: "/v2/feeds/{feed_id}/comments";
   method: "POST";
   body: {
     content: string;
@@ -50,7 +50,7 @@ interface Response {
 
 ```typescript
 interface Request {
-  uri: "/feeds/{feed_id}/comments/count";
+  uri: "/v2/feeds/{feed_id}/comments/count";
   method: "GET";
   body: {};
 }
