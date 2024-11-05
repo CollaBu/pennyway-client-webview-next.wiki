@@ -32,6 +32,7 @@ interface Feed {
 
   isLiked: boolean;
   isBookmarked: boolean;
+  isBlinded : boolean;
 
   createdAt: string;
   updatedAt: string;
