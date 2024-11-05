@@ -55,7 +55,7 @@ interface Response {
 
 ```typescript
 interface Request {
-  uri: '/feeds/feed_id';
+  uri: '/feeds/{feed_id}';
   method: 'GET';
   body: {};
 }
