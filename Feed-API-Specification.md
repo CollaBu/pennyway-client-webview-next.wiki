@@ -1,17 +1,17 @@
 | 기능             | 메서드 | URI                      | 비고 |
 | :--------------- | :----: | :----------------------- | :--: |
-| 피드 목록 조회   |  GET   | /feeds                   |  ❌  |
-| 피드 작성        |  POST  | /feeds                   |  ❌  |
-| 피드 상세        |  GET   | /feeds/{feed_id}         |  ❌  |
-| 피드 수정        |  PUT   | /feeds/{feed_id}         |  ❌  |
-| 피드 삭제        | DELETE | /feeds/{feed_id}         |  ❌  |
-| 피드 신고        |  POST  | /feeds/{feed_id}/reports |  ❌  |
+| 피드 목록 조회   |  GET   | /v2/feeds                   |  ❌  |
+| 피드 작성        |  POST  | /v2/feeds                   |  ❌  |
+| 피드 상세        |  GET   | /v2/feeds/{feed_id}         |  ❌  |
+| 피드 수정        |  PUT   | /v2/feeds/{feed_id}         |  ❌  |
+| 피드 삭제        | DELETE | /v2/feeds/{feed_id}         |  ❌  |
+| 피드 신고        |  POST  | /v2/feeds/{feed_id}/reports |  ❌  |
 
 ### 1️⃣ 피드 목록 조회
 
 ```typescript
 interface Request {
-  uri: '/feeds?page={}&count={}';
+  uri: '/v2/feeds?page={}&count={}';
   method: 'GET';
   query: {
     page: string; // default = 1
@@ -36,7 +36,7 @@ interface Response {
 
 ```typescript
 interface Request {
-  uri: '/feeds';
+  uri: '/v2/feeds';
   method: 'POST';
   body: {
     content: string;
@@ -55,7 +55,7 @@ interface Response {
 
 ```typescript
 interface Request {
-  uri: '/feeds/{feed_id}';
+  uri: '/v2/feeds/{feed_id}';
   method: 'GET';
   body: {};
 }
@@ -72,7 +72,7 @@ interface Response {
 
 ```typescript
 interface Request {
-  uri: '/feeds/{feed_id}';
+  uri: '/v2/feeds/{feed_id}';
   method: 'PUT';
   body: {
     content: string;
@@ -91,7 +91,7 @@ interface Response {
 
 ```typescript
 interface Request {
-  uri: '/feeds/{feed_id}';
+  uri: '/v2/feeds/{feed_id}';
   method: 'DELETE';
   body: {};
 }
@@ -106,7 +106,7 @@ interface Response {
 
 ```typescript
 interface Request {
-  uri: '/feeds/{feed_id}/reports';
+  uri: '/v2/feeds/{feed_id}/reports';
   method: 'POST';
   body: {
     category: string;
