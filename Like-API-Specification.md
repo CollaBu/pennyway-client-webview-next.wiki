@@ -1,14 +1,14 @@
 | 기능             | 메서드 | URI                    | 비고 |
 | :--------------- | :----: | :--------------------- | :--: |
-| 피드 좋아요 조회 |  GET   | /feeds/{feed_id}/likes |  ❌  |
-| 피드 좋아요      |  PUT  | /feeds/{feed_id}/likes |  ❌  |
-| 피드 좋아요 취소 | DELETE | /feeds/{feed_id}/likes |  ❌  |
+| 피드 좋아요 조회 |  GET   | /v2/feeds/{feed_id}/likes |  ❌  |
+| 피드 좋아요      |  PUT  | /v2/feeds/{feed_id}/likes |  ❌  |
+| 피드 좋아요 취소 | DELETE | /v2/feeds/{feed_id}/likes |  ❌  |
 
 ### 1️⃣ 피드 좋아요 조회
 
 ```typescript
 interface Request {
-  uri: '/feeds/{feed_id}/likes';
+  uri: '/v2/feeds/{feed_id}/likes';
   method: 'GET';
   body: {};
 }
@@ -28,7 +28,7 @@ interface Response {
 
 ```typescript
 interface Request {
-  uri: '/feeds/{feed_id}/likes';
+  uri: '/v2/feeds/{feed_id}/likes';
   method: 'PUT';
   body: {};
 }
@@ -45,7 +45,7 @@ interface Response {
 
 ```typescript
 interface Request {
-  uri: '/feeds/{feed_id}/likes';
+  uri: '/v2/feeds/{feed_id}/likes';
   method: 'DELETE';
   body: {};
 }
